@@ -35,3 +35,34 @@ test('validator rejects duplicate plugin_id, invalid platforms, bad sha256, and 
   assert.ok(errors.some(e => e.includes('positive integer')))
   assert.ok(errors.some(e => e.includes('64-character lowercase hex')))
 })
+
+test('validator accepts Gitee web hosts, gitee.com / foruda.gitee.com download hosts, and source="gitee"', () => {
+  const withGitee = structuredClone(registry)
+  withGitee.plugins.push({
+    ...structuredClone(registry.plugins[0]),
+    plugin_id: 'gitee-demo-plugin',
+    source: 'gitee',
+    repo: 'https://gitee.com/demo-org/gitee-demo-plugin',
+    docs_url: 'https://gitee.com/demo-org/gitee-demo-plugin#readme',
+    packages: {
+      'windows/amd64': {
+        filename: 'gitee-demo-plugin-1.0.0-windows-amd64.zip',
+        url: 'https://gitee.com/demo-org/gitee-demo-plugin/releases/download/v1.0.0/gitee-demo-plugin-1.0.0-windows-amd64.zip',
+        size: 102400,
+        sha256: 'a'.repeat(64),
+      },
+      'linux/amd64': {
+        filename: 'gitee-demo-plugin-1.0.0-linux-amd64.tar.gz',
+        url: 'https://foruda.gitee.com/attach_file/123456/gitee-demo-plugin-1.0.0-linux-amd64.tar.gz?token=demo',
+        size: 204800,
+        sha256: 'b'.repeat(64),
+      },
+    },
+  })
+  assert.deepEqual(validateRegistryObject(withGitee), [])
+
+  const badSource = structuredClone(withGitee)
+  badSource.plugins[badSource.plugins.length - 1].source = 'gitlab'
+  const sourceErrors = validateRegistryObject(badSource)
+  assert.ok(sourceErrors.some(e => e.includes('source must be one of [github, gitee, discord]')))
+})

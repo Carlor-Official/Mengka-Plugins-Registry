@@ -10,6 +10,7 @@ const REQUIRED_CATEGORIES = ['official', 'bilibili', 'group', 'user', 'ai', 'uti
 const VALID_PLATFORMS = new Set(['QQbot', 'Android', 'Linux'])
 const VALID_MODES = new Set(['ipc', 'external'])
 const VALID_BADGES = new Set(['official', 'verified', 'community'])
+const VALID_SOURCES = new Set(['github', 'gitee', 'discord'])
 const VALID_PACKAGE_ARCHES = new Set(['windows/amd64', 'linux/amd64', 'linux/arm64'])
 const VALID_EVENTS = new Set([
   'group_message',
@@ -26,6 +27,8 @@ const VALID_EVENTS = new Set([
 const TRUSTED_WEB_HOSTS = new Set([
   'github.com',
   'www.github.com',
+  'gitee.com',
+  'www.gitee.com',
   'mengka.net',
   'www.mengka.net',
 ])
@@ -34,6 +37,8 @@ const TRUSTED_DOWNLOAD_HOSTS = new Set([
   'github.com',
   'objects.githubusercontent.com',
   'release-assets.githubusercontent.com',
+  'gitee.com',
+  'foruda.gitee.com',
   'mengka.net',
   'releases.mengka.net',
 ])
@@ -130,6 +135,10 @@ export function validateRegistryObject(registry) {
       errors.push(`${label}: mode must be one of [ipc, external] (got "${plugin.mode}").`)
     }
 
+    if (plugin.source !== undefined && !VALID_SOURCES.has(plugin.source)) {
+      errors.push(`${label}: source must be one of [github, gitee, discord] (got "${plugin.source}").`)
+    }
+
     if (typeof plugin.category !== 'string' || !validCategories.has(plugin.category)) {
       errors.push(`${label}: invalid category "${plugin.category}".`)
     }
@@ -154,11 +163,11 @@ export function validateRegistryObject(registry) {
     }
 
     if (!isTrustedHttpsUrl(plugin.repo, TRUSTED_WEB_HOSTS)) {
-      errors.push(`${label}: repo must be a trusted HTTPS GitHub/Mengka URL (got "${plugin.repo}").`)
+      errors.push(`${label}: repo must be a trusted HTTPS GitHub/Gitee/Mengka URL (got "${plugin.repo}").`)
     }
 
     if (!isTrustedHttpsUrl(plugin.docs_url, TRUSTED_WEB_HOSTS)) {
-      errors.push(`${label}: docs_url must be a trusted HTTPS GitHub/Mengka URL (got "${plugin.docs_url}").`)
+      errors.push(`${label}: docs_url must be a trusted HTTPS GitHub/Gitee/Mengka URL (got "${plugin.docs_url}").`)
     }
 
     if (typeof plugin.min_framework !== 'string' || !/^\d+\.\d+\.\d+$/.test(plugin.min_framework)) {
@@ -225,8 +234,8 @@ export function validateRegistryObject(registry) {
           errors.push(`${pkgLabel}: filename "${pkg.filename}" must be a safe archive filename (.zip, .tar.gz, .tgz).`)
         }
         if (!isTrustedHttpsUrl(pkg.url, TRUSTED_DOWNLOAD_HOSTS)) {
-          errors.push(`${pkgLabel}: url "${pkg.url}" must be a trusted HTTPS GitHub Releases / Mengka URL.`)
-        } else if (typeof pkg.filename === 'string' && !pkg.url.endsWith(`/${pkg.filename}`)) {
+          errors.push(`${pkgLabel}: url "${pkg.url}" must be a trusted HTTPS GitHub/Gitee Releases / Mengka URL.`)
+        } else if (typeof pkg.filename === 'string' && !new URL(pkg.url).pathname.endsWith(`/${pkg.filename}`)) {
           errors.push(`${pkgLabel}: url "${pkg.url}" must end with "/${pkg.filename}".`)
         }
         if (!Number.isInteger(pkg.size) || pkg.size <= 0) {

@@ -54,7 +54,7 @@ Mengka-Plugins-Registry/
 - `mode`：`ipc`（托管 IPC 插件，支持后台一键安装/升级及 `mengka://` 桌面端唤起）或 `external`（独立进程 WebSocket / HTTP 服务）。
 - `platforms`：支持的账号平台数组，取值范围 `["QQbot", "Android", "Linux"]`。
 - `permissions`：如实声明插件所需的 `actions` 与 v3.1 `events`（`group_message`、`friend_message`、`group_event`、`friend_event`、`official_interaction`、`official_guild`、`bot_online`、`bot_offline`、`system_event`）。
-- `packages`：按目标架构（`windows/amd64`、`linux/amd64`、`linux/arm64`）提供 HTTPS GitHub Releases 下载地址、精确字节数 `size` 与 64 位小写十六进制 `sha256`。
+- `packages`：按目标架构（`windows/amd64`、`linux/amd64`、`linux/arm64`）提供 HTTPS GitHub / Gitee Releases 下载地址（Gitee 须将构建包上传为发行版附件）、精确字节数 `size` 与 64 位小写十六进制 `sha256`。
 
 ---
 
@@ -62,7 +62,7 @@ Mengka-Plugins-Registry/
 
 ### 方式一：提交 Pull Request（推荐）
 
-1. Fork 本仓库并在你的插件仓库创建正式 **GitHub Release**，上传构建好的安装包。
+1. Fork 本仓库并在你的插件仓库创建正式 **GitHub Release** 或 **Gitee 发行版**，上传构建好的安装包（Gitee 请作为发行版附件上传，勿使用自动生成的源码压缩包）。
 2. 计算每个安装包的精确字节数与 SHA-256：
 
    **Windows PowerShell：**

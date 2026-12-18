@@ -120,6 +120,10 @@
           "type": "string",
           "enum": ["ipc", "external"]
         },
+        "source": {
+          "type": "string",
+          "enum": ["github", "gitee", "discord"]
+        },
         "category": {
           "type": "string",
           "enum": ["official", "bilibili", "group", "user", "ai", "utility"]
