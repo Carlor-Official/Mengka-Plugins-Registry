@@ -1,0 +1,141 @@
+name: 提交或更新插件 (Submit / Update Plugin)
+description: 提交符合 Mengka 统一插件协议 v3.1 的插件至官方插件市场（mengka.net 与框架内置插件市场）。
+title: "[Plugin]: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为 **Mengka 插件生态** 贡献插件！提交前请确认：
+        1. 插件基于 **Mengka 统一插件协议 v3.1**（官方 Python SDK / Node.js SDK / WebSocket / HTTP / `native-ipc-v1`）构建。
+        2. 若为 **托管 IPC 模式 (`mode: "ipc"`)**，压缩包根目录必须包含标准 `mengka-plugin.json`（`schema: 3`, `framework_api: "3.0.0"`, `transport: "native-ipc-v1"`），且仅声明实际所需的 `actions` 与 `events`。
+        3. 安装包已发布在公开 **GitHub Releases**，并准备好准确的字节大小（`size`）与 64 位小写十六进制 `sha256`。
+
+  - type: input
+    id: plugin_id
+    attributes:
+      label: 插件唯一标识 (plugin_id)
+      description: 仅允许小写字母、数字与连字符（须与 mengka-plugin.json 中的 plugin_id 一致）
+      placeholder: my-awesome-plugin
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: 插件展示名称 (name)
+      placeholder: 示例插件
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本号 (version)
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 接入模式 (mode)
+      options:
+        - ipc (托管 IPC 插件 · 支持后台与桌面版一键安装)
+        - external (独立服务插件 · 正向/反向 WebSocket 或 HTTP)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属分类 (category)
+      options:
+        - bilibili (B站与直播)
+        - group (群管与运营)
+        - user (用户与门户)
+        - ai (AI 与对话)
+        - utility (实用工具)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: 支持的账号协议平台 (platforms)
+      description: 勾选插件已适配并测试通过的平台
+      options:
+        - label: QQbot (QQ 官方机器人 API v2)
+        - label: Android (Android QQ / TIM 协议)
+        - label: Linux (Linux QQ 协议)
+
+  - type: input
+    id: min_framework
+    attributes:
+      label: 最低框架版本要求 (min_framework)
+      placeholder: 3.5.0
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub 仓库地址 (repo)
+      placeholder: https://github.com/your-org/your-plugin
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 插件简介与功能说明
+      description: 请填写一句话摘要 (short_desc) 与详细功能说明 (description)
+      placeholder: |
+        short_desc: 一句话说明插件核心能力。
+        description: 详细介绍接入方式、核心指令、配置流程及注意事项。
+    validations:
+      required: true
+
+  - type: textarea
+    id: permissions
+    attributes:
+      label: 声明权限清单 (actions & events)
+      description: 列出插件调用的 v3.1 API actions 与订阅的 events（无事件请填 []）
+      render: json
+      placeholder: |
+        {
+          "actions": ["get_bot_list", "send_group_msg", "ob_send_message"],
+          "events": ["group_message"]
+        }
+    validations:
+      required: true
+
+  - type: textarea
+    id: packages
+    attributes:
+      label: 发布包与 SHA-256 校验信息 (packages)
+      description: 提供 windows/amd64、linux/amd64、linux/arm64（按实际支持架构填写）的 GitHub Release 下载链接、精确字节数与 SHA-256
+      render: json
+      placeholder: |
+        {
+          "windows/amd64": {
+            "filename": "my-plugin-1.0.0-windows-amd64.zip",
+            "url": "https://github.com/your-org/your-plugin/releases/download/v1.0.0/my-plugin-1.0.0-windows-amd64.zip",
+            "size": 12345678,
+            "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+          }
+        }
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 安全与合规确认
+      options:
+        - label: 我确认安装包不包含任何恶意代码、未授权后门或窃取用户凭据/会话缓存的行为
+          required: true
+        - label: 我确认所填 SHA-256 与文件字节大小均与 GitHub Release 实际附件完全一致
+          required: true
+        - label: 我已在本地 Mengka v3.5+ 实例上测试通过该版本插件
+          required: true

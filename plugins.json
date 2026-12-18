@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "$meta": {
+    "schema_version": 1,
+    "name": "Mengka Official Plugin Market",
+    "updated_at": "2026-12-17T07:00:00Z",
+    "categories": {
+      "official": "官方与认证",
+      "bilibili": "B站与直播",
+      "group": "群管与运营",
+      "user": "用户与门户",
+      "ai": "AI 与对话",
+      "utility": "实用工具"
+    }
+  },
+  "plugins": [
+    {
+      "plugin_id": "bilibili-suite",
+      "name": "B站综合插件",
+      "author": "Carlor-Official",
+      "version": "1.7.0",
+      "badge": "official",
+      "mode": "ipc",
+      "category": "bilibili",
+      "platforms": [
+        "QQbot",
+        "Android",
+        "Linux"
+      ],
+      "tags": [
+        "Bilibili",
+        "直播推送",
+        "动态监控",
+        "舰长管理"
+      ],
+      "short_desc": "B站动态、直播、视频、番剧和账号授权综合插件，提供统一网页管理控制台。",
+      "description": "基于 Mengka 统一插件协议 v3.1 构建，全面支持 QQbot、Android 与 Linux 账号，提供原生托管 IPC 与独立 WebSocket 双模式接入及完整网页控制台。",
+      "repo": "https://github.com/Carlor-Official/Bilibili-Utility-Suite",
+      "docs_url": "https://github.com/Carlor-Official/Bilibili-Utility-Suite#readme",
+      "min_framework": "3.5.1",
+      "admin_webui": true,
+      "permissions": {
+        "actions": [
+          "file_transfer",
+          "get_protocol_list",
+          "get_bot_list",
+          "get_bot_info",
+          "get_group_list",
+          "get_group_member_list",
+          "send_friend_msg",
+          "send_group_msg",
+          "upload_group_image",
+          "upload_friend_image",
+          "ob_send_message",
+          "ob_upload_media",
+          "ob_ack_interaction",
+          "ob_get_me"
+        ],
+        "events": [
+          "bot_online",
+          "bot_offline",
+          "friend_message",
+          "group_message"
+        ]
+      },
+      "packages": {
+        "windows/amd64": {
+          "filename": "BilibiliSuite-1.7.0-windows-x86_64.zip",
+          "url": "https://github.com/Carlor-Official/Bilibili-Utility-Suite/releases/download/1.7.0/BilibiliSuite-1.7.0-windows-x86_64.zip",
+          "size": 23522692,
+          "sha256": "4daaeae103f6e60456408c498cbb8c51379ab887a2b2a6717542290ea8b7e3b7"
+        },
+        "linux/amd64": {
+          "filename": "BilibiliSuite-1.7.0-linux-x86_64.tar.gz",
+          "url": "https://github.com/Carlor-Official/Bilibili-Utility-Suite/releases/download/1.7.0/BilibiliSuite-1.7.0-linux-x86_64.tar.gz",
+          "size": 48250189,
+          "sha256": "22281de5138c5c6f5b47471a117527822e8ee4a2826c4e01fce1982f80d21dc9"
+        },
+        "linux/arm64": {
+          "filename": "BilibiliSuite-1.7.0-linux-arm64.tar.gz",
+          "url": "https://github.com/Carlor-Official/Bilibili-Utility-Suite/releases/download/1.7.0/BilibiliSuite-1.7.0-linux-arm64.tar.gz",
+          "size": 47497515,
+          "sha256": "f71fe62ca23c56e77cfe425f3bbdaa10ea441763df2e4a7f66f7a5ff990742ff"
+        }
+      }
+    },
+    {
+      "plugin_id": "mengka-user-system",
+      "name": "萌卡用户系统",
+      "author": "Carlor-Official",
+      "version": "3.0.18",
+      "badge": "official",
+      "mode": "ipc",
+      "category": "user",
+      "platforms": [
+        "Android",
+        "Linux"
+      ],
+      "tags": [
+        "用户门户",
+        "自助托管",
+        "等级任务",
+        "配额授权"
+      ],
+      "short_desc": "提供多用户自助门户、账号委托托管与等级任务自助管理的官方套件。",
+      "description": "原生 IPC 托管用户系统插件，支持独立用户门户（/user/）、账号登录委托与等级加速任务自助管理。",
+      "repo": "https://github.com/Carlor-Official/Mengka-User-System",
+      "docs_url": "https://github.com/Carlor-Official/Mengka-User-System#readme",
+      "min_framework": "3.1.3",
+      "admin_webui": true,
+      "permissions": {
+        "actions": [
+          "get_account_management_context",
+          "get_bot_list",
+          "get_bot_info",
+          "get_protocol_list",
+          "add_account",
+          "update_account",
+          "delete_account",
+          "check_cache",
+          "cache_login",
+          "login_account",
+          "get_login_qr",
+          "query_login_qr",
+          "set_account_delegation",
+          "get_account_delegation",
+          "release_account_delegation",
+          "offline_account",
+          "level_task_management",
+          "scan_qr",
+          "auth_qr"
+        ],
+        "events": []
+      },
+      "packages": {
+        "windows/amd64": {
+          "filename": "mengka-user-system-3.0.18-managed-native-windows-amd64.zip",
+          "url": "https://github.com/Carlor-Official/Mengka-User-System/releases/download/v3.0.18/mengka-user-system-3.0.18-managed-native-windows-amd64.zip",
+          "size": 23020840,
+          "sha256": "019d7cfa356b3f11127e35840aed624f47d4e8af4aebce50c0de56981f9cfe9c"
+        },
+        "linux/amd64": {
+          "filename": "mengka-user-system-3.0.18-managed-native-linux-amd64.tar.gz",
+          "url": "https://github.com/Carlor-Official/Mengka-User-System/releases/download/v3.0.18/mengka-user-system-3.0.18-managed-native-linux-amd64.tar.gz",
+          "size": 22074542,
+          "sha256": "14012064f5af837537e01955bc24195cbc7413e23ee3a0a6f942c67264530beb"
+        },
+        "linux/arm64": {
+          "filename": "mengka-user-system-3.0.18-managed-native-linux-arm64.tar.gz",
+          "url": "https://github.com/Carlor-Official/Mengka-User-System/releases/download/v3.0.18/mengka-user-system-3.0.18-managed-native-linux-arm64.tar.gz",
+          "size": 21222772,
+          "sha256": "10aeef9e23170ae0a2403cb6759c67cce74a7684dc207227f23c25dc164f5bf9"
+        }
+      }
+    },
+    {
+      "plugin_id": "group-management-suite",
+      "name": "群管综合插件",
+      "author": "Carlor-Official",
+      "version": "1.0.3-beta",
+      "badge": "official",
+      "mode": "external",
+      "category": "group",
+      "platforms": [
+        "Android",
+        "Linux"
+      ],
+      "tags": [
+        "群管",
+        "入群审核",
+        "违禁词",
+        "禁言踢人"
+      ],
+      "short_desc": "面向 Mengka 的跨平台 QQ 群管理独立服务插件，通过 WebSocket SDK 接入。",
+      "description": "独立进程运行的轻量高性能 Go 群管插件，下载解压后填写框架插件服务 WebSocket 地址与令牌即可启用。",
+      "repo": "https://github.com/Carlor-Official/Group-Management-Suite",
+      "docs_url": "https://github.com/Carlor-Official/Group-Management-Suite#readme",
+      "min_framework": "3.1.0",
+      "admin_webui": false,
+      "permissions": {
+        "actions": [
+          "get_bot_list",
+          "get_group_list",
+          "get_group_member_list",
+          "send_group_msg",
+          "delete_msg",
+          "set_group_ban",
+          "set_group_kick",
+          "set_group_whole_ban",
+          "approve_group_apply"
+        ],
+        "events": [
+          "group_message",
+          "group_event"
+        ]
+      },
+      "packages": {
+        "windows/amd64": {
+          "filename": "GroupManagement-1.0.3beta-windows-x86_64.zip",
+          "url": "https://github.com/Carlor-Official/Group-Management-Suite/releases/download/1.0.3beta/GroupManagement-1.0.3beta-windows-x86_64.zip",
+          "size": 4407122,
+          "sha256": "ea69044d608a3e3c9fc6a37b4b7e3a3ff99a0f26b91eda5d5cba25f65303f8b9"
+        },
+        "linux/amd64": {
+          "filename": "GroupManagement-1.0.3beta-linux-x86_64.tar.gz",
+          "url": "https://github.com/Carlor-Official/Group-Management-Suite/releases/download/1.0.3beta/GroupManagement-1.0.3beta-linux-x86_64.tar.gz",
+          "size": 4336031,
+          "sha256": "d45d680ec1b29dba001471dcf93c13b1a827df89705271c529ee8431900d483c"
+        }
+      }
+    }
+  ]
+}
